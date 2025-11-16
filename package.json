@@ -1,0 +1,56 @@
+{
+  "name": "erp",
+  "version": "1.0.0",
+  "description": "ERP Desktop Application built by Muhammad Zakarya",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.devozilla.erp",
+    "productName": "Track One Plus",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "devozilla",
+        "repo": "fabric-desktop"
+      }
+    ],
+    "icon": "assets/icon.png",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "src/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TOP"
+    },
+    "mac": {
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "icon": "assets/icon.png"
+    }
+  },
+  "author": "Muhammad Zakarya",
+  "license": "CC-BY-NC-4.0",
+  "devDependencies": {
+    "electron": "^38.5.0",
+    "electron-builder": "^26.0.12",
+    "electron-updater": "^6.6.2"
+  }
+}
